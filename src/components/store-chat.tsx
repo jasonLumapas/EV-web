@@ -70,7 +70,19 @@ export function StoreChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message, history }),
       });
-      const payload = (await response.json()) as ChatApiResponse;
+      const responseText = await response.text();
+      let payload: ChatApiResponse;
+      try {
+        payload = JSON.parse(responseText) as ChatApiResponse;
+      } catch {
+        console.error("Store chat API returned a non-JSON response", {
+          status: response.status,
+          requestId: response.headers.get("x-vercel-id"),
+        });
+        throw new Error(
+          "The assistant is temporarily unavailable. Please try again in a moment.",
+        );
+      }
 
       if (!response.ok) {
         throw new Error(payload.error || "The assistant could not answer right now.");
