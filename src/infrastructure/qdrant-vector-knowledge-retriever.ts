@@ -82,31 +82,22 @@ export class QdrantVectorKnowledgeRetriever implements KnowledgeRetriever {
       VEHICLE_CATALOG_QUERY.test(query) && !SPECIFIC_VEHICLE_QUERY.test(query);
 
     if (asksForComparison || asksForCatalog) {
-      const vehicleCount = documents.filter((document) =>
-        document.id.startsWith("vehicle-"),
-      ).length;
       const response = await this.request<QdrantScrollResponse>(
         `${this.collectionPath()}/points/scroll`,
         {
           method: "POST",
           body: JSON.stringify({
-            limit: Math.max(vehicleCount, 1),
-            with_payload: ["documentId"],
+            limit: Math.max(documents.length, 1),
+            with_payload: ["documentId", "documentType"],
             with_vector: false,
-            filter: {
-              must: [
-                {
-                  key: "documentType",
-                  match: { value: "vehicle" },
-                },
-              ],
-            },
           }),
         },
       );
 
       return (response.result?.points ?? []).flatMap((point) => {
-        const documentId = point.payload?.documentId;
+        if (point.payload?.documentType !== "vehicle") return [];
+
+        const documentId = point.payload.documentId;
         const document =
           typeof documentId === "string"
             ? documentsById.get(documentId)
@@ -297,7 +288,12 @@ export class QdrantVectorKnowledgeRetriever implements KnowledgeRetriever {
   ): Promise<T> {
     const response = await this.send(path, init);
     if (!response.ok) {
-      throw new Error(`Qdrant returned status ${response.status}.`);
+      const errorDetails = (await response.text())
+        .replace(/\s+/g, " ")
+        .slice(0, 300);
+      throw new Error(
+        `Qdrant returned status ${response.status}${errorDetails ? `: ${errorDetails}` : "."}`,
+      );
     }
 
     return (await response.json()) as T;
