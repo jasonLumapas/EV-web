@@ -21,6 +21,11 @@ const VEHICLE_CATALOG_QUERY =
   /\b(vehicles?|cars?|products?|inventory|catalog|lineup|models?)\b/i;
 const SPECIFIC_VEHICLE_QUERY =
   /\b(volvo|ex30|polestar|bmw|ix1|tesla|model\s*3|audi|q4|porsche|taycan)\b/i;
+const createFeatureExtractionPipeline = pipeline as unknown as (
+  task: "feature-extraction",
+  model: string,
+  options: { dtype: "q8" },
+) => Promise<FeatureExtractionPipelineType>;
 
 transformersEnvironment.cacheDir = process.env.VERCEL
   ? "/tmp/arc-motors-embeddings"
@@ -267,11 +272,11 @@ export class QdrantVectorKnowledgeRetriever implements KnowledgeRetriever {
 
   private async generateEmbeddings(texts: string[]): Promise<number[][]> {
     if (!this.embeddingPipelinePromise) {
-      this.embeddingPipelinePromise = pipeline(
+      this.embeddingPipelinePromise = createFeatureExtractionPipeline(
         "feature-extraction",
         EMBEDDING_MODEL,
         { dtype: "q8" },
-      ) as Promise<FeatureExtractionPipelineType>;
+      );
     }
 
     const embeddingPipeline = await this.embeddingPipelinePromise;
