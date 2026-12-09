@@ -31,7 +31,7 @@ The in-memory catalog is deliberately replaceable: implement `VehicleRepository`
 
 ## Store chat and RAG
 
-The floating Arc assistant uses Qdrant for persistent vector retrieval and Groq for answer generation. The knowledge base is built from the same catalog, store profile, buying steps and offer data used by the pages. Answers include links to the source pages and are instructed to defer when the site does not contain an answer. Text embeddings are generated locally with `Xenova/all-MiniLM-L6-v2`, so no separate embedding API key is needed.
+The floating EV Motors assistant uses Qdrant for persistent vector retrieval and Groq for answer generation. The knowledge base is built from the same catalog, store profile, buying steps and offer data used by the pages. Answers include links to the source pages and are instructed to defer when the site does not contain an answer. Text embeddings are generated locally with `Xenova/all-MiniLM-L6-v2`, so no separate embedding API key is needed.
 
 On Windows, run local Qdrant in Docker with `npm run qdrant:local` (Docker Desktop must be installed and running). This starts a persistent server on port 6333; stop it with `docker compose stop qdrant`. Add `QDRANT_URL=http://localhost:6333` to `.env.local`, along with `GROQ_API_KEY` and `GROQ_CHAT_MODEL`. The first embedding request downloads the small local model; the app caches it under `.cache` locally and `/tmp` on Vercel. Keep all keys server-side; never use a `NEXT_PUBLIC_` variable for secrets.
 

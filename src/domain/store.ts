@@ -11,7 +11,7 @@ export const storeProfile = {
   foundedYear: 2021,
   location: "Sitio Tambis, Lambusan, Philippines",
   phone: "0088-12345",
-  email: "hello@arcmotors.com",
+  email: "hello@evmotors.com",
   hours: "Mon–Sat, 9am–6pm; Sundays by appointment",
   description:
     "EV Motors is a thoughtfully curated electric vehicle store. The team helps customers choose an EV, understand home charging, arrange a test drive, and get comfortable with the buying process.",
