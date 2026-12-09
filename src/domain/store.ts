@@ -7,14 +7,14 @@ export type StoreOffer = {
 };
 
 export const storeProfile = {
-  name: "Arc Motors",
+  name: "EV Motors",
   foundedYear: 2021,
   location: "Sitio Tambis, Lambusan, Philippines",
   phone: "0088-12345",
   email: "hello@arcmotors.com",
   hours: "Mon–Sat, 9am–6pm; Sundays by appointment",
   description:
-    "Arc Motors is a thoughtfully curated electric vehicle store. The team helps customers choose an EV, understand home charging, arrange a test drive, and get comfortable with the buying process.",
+    "EV Motors is a thoughtfully curated electric vehicle store. The team helps customers choose an EV, understand home charging, arrange a test drive, and get comfortable with the buying process.",
 };
 
 export const buyingSteps = [
@@ -60,6 +60,6 @@ export const storeOffers: StoreOffer[] = [
 ];
 
 export const offerTerms =
-  "On select vehicles. Financing is subject to credit approval. Offers are subject to availability, cannot be combined, and may change. Ask Arc Motors for full details.";
+  "On select vehicles. Financing is subject to credit approval. Offers are subject to availability, cannot be combined, and may change. Ask EV Motors for full details.";
 
 export const offerCardTerms = "On select vehicles. Subject to availability and approval.";

@@ -5,8 +5,8 @@ import { StoreChat } from "@/components/store-chat";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "Arc Motors — Your next move, made electric", template: "%s — Arc Motors" },
-  description: "A more considered way to go electric. Discover beautifully chosen electric cars, honest advice and a better buying experience at Arc Motors.",
+  title: { default: "EV Motors — Your next move, made electric", template: "%s — EV Motors" },
+  description: "A more considered way to go electric. Discover beautifully chosen electric cars, honest advice and a better buying experience at EV Motors.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

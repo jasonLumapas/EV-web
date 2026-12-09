@@ -12,19 +12,19 @@ export class StoreKnowledgeBase implements StoreKnowledgeRepository {
     const storeDocuments: KnowledgeDocument[] = [
       {
         id: "store-about",
-        title: "About Arc Motors",
+        title: "About EV Motors",
         href: "/about",
-        content: `${storeProfile.name} was founded in ${storeProfile.foundedYear}. ${storeProfile.description} Arc Motors is based at ${storeProfile.location}.`,
+        content: `${storeProfile.name} was founded in ${storeProfile.foundedYear}. ${storeProfile.description} EV Motors is based at ${storeProfile.location}.`,
       },
       {
         id: "store-contact",
         title: "Location, contact and hours",
         href: "/about",
-        content: `The Arc Motors showroom is at ${storeProfile.location}. Phone: ${storeProfile.phone}. Email: ${storeProfile.email}. Hours: ${storeProfile.hours}.`,
+        content: `The EV Motors showroom is at ${storeProfile.location}. Phone: ${storeProfile.phone}. Email: ${storeProfile.email}. Hours: ${storeProfile.hours}.`,
       },
       {
         id: "store-buying-process",
-        title: "How buying from Arc Motors works",
+        title: "How buying from EV Motors works",
         href: "/about",
         content: buyingSteps
           .map((step) => `${step.title}: ${step.text}`)
@@ -46,7 +46,7 @@ export class StoreKnowledgeBase implements StoreKnowledgeRepository {
         title: "Electric vehicle and charging help",
         href: "/about",
         content:
-          "Arc Motors helps customers who are new to electric cars and can talk through home charging as part of the buying journey. The website does not specify charger models, installation prices, charging-network coverage, warranties, or financing approval criteria. Do not invent those details; invite the customer to contact the store.",
+          "EV Motors helps customers who are new to electric cars and can talk through home charging as part of the buying journey. The website does not specify charger models, installation prices, charging-network coverage, warranties, or financing approval criteria. Do not invent those details; invite the customer to contact the store.",
       },
     ];
 

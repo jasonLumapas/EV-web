@@ -125,14 +125,14 @@ export function StoreChat() {
   }
 
   return (
-    <aside className="store-chat" aria-label="Arc Motors assistant">
+    <aside className="store-chat" aria-label="EV Motors assistant">
       {isOpen && (
         <section className="chat-panel" role="dialog" aria-labelledby="chat-title">
           <header className="chat-header">
             <span className="chat-avatar"><Icon name="spark" /></span>
             <div className="chat-header-copy">
               <strong id="chat-title">A little help, right here.</strong>
-              <span><i /> Arc Motors assistant</span>
+              <span><i /> EV Motors assistant</span>
             </div>
             <button className="chat-close" type="button" onClick={closeChat} aria-label="Close chat">
               <Icon name="x" />
@@ -170,7 +170,7 @@ export function StoreChat() {
           </div>
 
           <form className="chat-compose" onSubmit={handleSubmit}>
-            <label className="sr-only" htmlFor="store-chat-input">Ask Arc Motors a question</label>
+            <label className="sr-only" htmlFor="store-chat-input">Ask EV Motors a question</label>
             <input
               id="store-chat-input"
               ref={inputRef}
@@ -198,7 +198,7 @@ export function StoreChat() {
         onClick={() => setIsOpen((open) => !open)}
       >
         <span className="chat-launcher-icon"><Icon name={isOpen ? "x" : "spark"} /></span>
-        <span>{isOpen ? "Close chat" : "Ask Arc"}</span>
+        <span>{isOpen ? "Close chat" : "Ask EV"}</span>
         {!isOpen && <span className="chat-launcher-dot" />}
       </button>
     </aside>

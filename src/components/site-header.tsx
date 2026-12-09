@@ -16,9 +16,9 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="header-inner wrap">
-        <Link href="/" aria-label="Arc Motors home" className="wordmark">
+        <Link href="/" aria-label="EV Motors home" className="wordmark">
           <span className="wordmark-symbol">a<span>.</span></span>
-          <span>ARC<span className="wordmark-light">MOTORS</span></span>
+          <span>EV<span className="wordmark-light">MOTORS</span></span>
         </Link>
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
           {links.map((link) => <Link onClick={() => setMenuOpen(false)} key={link.href} href={link.href}>{link.label}</Link>)}

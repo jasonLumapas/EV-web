@@ -1,4 +1,4 @@
-# Arc Motors
+# EV Motors
 
 A responsive electric vehicle store built with the Next.js App Router, React and TypeScript.
 

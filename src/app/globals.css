@@ -192,7 +192,7 @@ img { display: block; width: 100%; }
 .page-hero h1 { max-width: 730px; margin-top: 18px; font-size: clamp(53px, 7vw, 79px); }
 .page-hero > .wrap > p { max-width: 475px; color: #c0c9c0; font-size: 12px; line-height: 1.85; }
 .inventory-hero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 79% 48%, #314437 0%, #1b2b22 31%, #16241d 75%); }
-.inventory-hero::after { content: 'ARC'; position: absolute; right: 5%; bottom: -99px; color: rgba(218,237,193,.035); font-family: var(--display-font); font-size: 350px; font-weight: 800; letter-spacing: -.11em; pointer-events: none; }
+.inventory-hero::after { content: 'EV'; position: absolute; right: 5%; bottom: -99px; color: rgba(218,237,193,.035); font-family: var(--display-font); font-size: 350px; font-weight: 800; letter-spacing: -.11em; pointer-events: none; }
 .inventory-hero .wrap { position: relative; z-index: 1; }
 .inventory-hero h1 { margin-bottom: 13px; }
 .inventory-hero-meta { display: flex; gap: 34px; margin-top: 34px; color: #abb8aa; font-size: 8px; letter-spacing: .16em; }
