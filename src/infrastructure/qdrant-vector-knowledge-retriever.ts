@@ -21,6 +21,8 @@ const VEHICLE_CATALOG_QUERY =
   /\b(vehicles?|cars?|products?|inventory|catalog|lineup|models?)\b/i;
 const SPECIFIC_VEHICLE_QUERY =
   /\b(volvo|ex30|polestar|bmw|ix1|tesla|model\s*3|audi|q4|porsche|taycan)\b/i;
+const STORE_OVERVIEW_QUERY =
+  /\b(?:tell me about|describe|overview of|nature of|what (?:kind|type|sort) of|what does|what is|who are you)\b.{0,50}\b(?:store|business|company|shop|dealership|dealer|retailer|ev motors)\b/i;
 const createFeatureExtractionPipeline = pipeline as unknown as (
   task: "feature-extraction",
   model: string,
@@ -80,6 +82,15 @@ export class QdrantVectorKnowledgeRetriever implements KnowledgeRetriever {
     const documentsById = new Map(
       documents.map((document) => [document.id, document]),
     );
+    if (STORE_OVERVIEW_QUERY.test(query)) {
+      return ["store-about", "store-buying-process", "ev-help"]
+        .flatMap((id) => {
+          const document = documentsById.get(id);
+          return document ? [{ document, score: 1 }] : [];
+        })
+        .slice(0, limit);
+    }
+
     const asksForComparison =
       VEHICLE_COMPARISON_QUERY.test(query) &&
       VEHICLE_ATTRIBUTE_QUERY.test(query);
